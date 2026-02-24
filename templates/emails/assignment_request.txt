@@ -1,0 +1,6 @@
+Teacher {{ request.teacher.user.username }} has requested a course assignment.
+
+Note:
+{{ request.note }}
+
+Visit admin to process: {{ site_url }}/admin/apps/attendance/courseassignmentrequest/

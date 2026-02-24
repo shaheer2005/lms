@@ -1,0 +1,11 @@
+<h1>Pay Dues</h1>
+
+<p>Pending Amount: <span data-pending-amount>{{ fee.pending_amount }}</span></p>
+
+<form method="post" data-ajax="true" class="ajax-form">
+    {% csrf_token %}
+    <label>Enter Amount:</label><br>
+    <input type="number" name="amount" min="1" max="{{ fee.pending_amount }}" required><br><br>
+    <button type="submit" class="btn btn-accent">Pay</button>
+    <div class="ajax-messages mt-3" aria-live="polite"></div>
+</form>

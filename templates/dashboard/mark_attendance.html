@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/attendance_mark.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="card attendance-card">
+  <div class="card-body">
+    <div class="attendance-header mb-3">
+      <h2 class="h5 mb-0">Mark Attendance – {{ course.name }}</h2>
+      <small class="text-muted">Date: {{ date }}</small>
+    </div>
+
+    <form method="post" data-ajax="true" class="ajax-form">
+        {% csrf_token %}
+        <div class="ajax-messages mb-2" aria-live="polite"></div>
+
+        <div class="list-group attendance-students mb-3">
+          {% for student in students %}
+            <label class="list-group-item">
+              <span class="student-name">{{ student.user.username }}</span>
+              <input class="form-check-input" type="checkbox" name="{{ student.id }}">
+            </label>
+          {% empty %}
+            <div class="list-group-item text-muted">No students found for this course.</div>
+          {% endfor %}
+        </div>
+
+        <div class="attendance-actions">
+          <button class="btn btn-primary" type="submit">Save Attendance</button>
+          <button class="btn btn-cancel-lecture" type="submit" name="cancel_lecture">Cancel Lecture</button>
+        </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

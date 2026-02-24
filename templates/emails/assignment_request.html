@@ -1,0 +1,3 @@
+<p>Teacher <strong>{{ request.teacher.user.username }}</strong> has requested a course assignment.</p>
+<p><strong>Note:</strong><br>{{ request.note|linebreaks }}</p>
+<p>Visit the admin to process: <a href="{{ site_url }}/admin/apps/attendance/courseassignmentrequest/">assignment requests</a>.</p>

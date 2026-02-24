@@ -1,0 +1,328 @@
+/* Premium theme overrides and AI-inspired animations */
+
+:root {
+    --bg: #0b1020;
+    --panel: #0f172a;
+    --muted: #9aa4b2;
+    --accent: #6ee7b7;
+    /* mint */
+    --accent-2: #7c3aed;
+    /* violet */
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-2: rgba(124, 58, 237, 0.08);
+    --card-radius: 12px;
+    --transition: 320ms cubic-bezier(.2, .9, .2, 1);
+}
+
+
+/* Font */
+
+body,
+.brand-text {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+body {
+    background: linear-gradient(180deg, #071029 0%, #071020 60%);
+    color: #e6eef8;
+    min-height: 100vh;
+}
+
+
+/* AI animated background */
+
+.ai-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    background: radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.12), transparent 6%), radial-gradient(circle at 80% 80%, rgba(110, 231, 183, 0.12), transparent 8%), linear-gradient(135deg, rgba(124, 58, 237, 0.04), rgba(110, 231, 183, 0.04));
+    backdrop-filter: blur(6px) saturate(120%);
+    animation: bg-pulse 10s ease-in-out infinite alternate;
+}
+
+@keyframes bg-pulse {
+    from {
+        transform: translateY(0) scale(1);
+    }
+    to {
+        transform: translateY(-12px) scale(1.02);
+    }
+}
+
+
+/* Sidebar styles */
+
+.col-md-2.bg-dark {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(8, 12, 24, 0.95));
+    border-right: 1px solid rgba(255, 255, 255, 0.03);
+    z-index: 1;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    transform: translateX(6px);
+    color: var(--accent);
+}
+
+h6 {
+    color: var(--muted);
+    letter-spacing: 0.6px;
+}
+
+
+/* Cards */
+
+.card-neo {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border-radius: var(--card-radius);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
+}
+
+
+/* Buttons */
+
+.btn-accent {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #071020;
+    border: none;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(124, 58, 237, 0.12);
+    transition: var(--transition);
+}
+
+.btn-accent:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 10px 26px rgba(124, 58, 237, 0.18);
+}
+
+
+/* Links inside content */
+
+a {
+    color: var(--accent-2);
+}
+
+
+/* Small AI badge animation */
+
+lottie-player {
+    display: inline-block;
+    vertical-align: middle;
+    filter: drop-shadow(0 6px 18px rgba(124, 58, 237, 0.12));
+}
+
+
+/* Entrance animations */
+
+[data-animate] {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+    transition: opacity var(--transition), transform var(--transition);
+}
+
+[data-animate].in-view {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+
+/* ===== Login / Auth specific styles ===== */
+
+.auth-wrapper {
+    min-height: calc(100vh - 56px);
+    /* account for navbar */
+    padding-top: 36px;
+    padding-bottom: 36px;
+}
+
+.auth-wrapper .col-md-5 {
+    max-width: 480px;
+}
+
+.auth-card {
+    padding: 28px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 12px 36px rgba(2, 6, 23, 0.65);
+    backdrop-filter: blur(8px) saturate(120%);
+}
+
+.login-brand h3 {
+    margin-bottom: 2px;
+    font-weight: 600;
+}
+
+.login-brand .small-muted {
+    color: var(--muted);
+}
+
+.auth-wrapper input.form-control {
+    background: rgba(255, 255, 255, 0.02);
+    color: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+}
+
+.auth-wrapper input.form-control:focus {
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.12);
+    border-color: var(--accent);
+    outline: none;
+    transform: translateY(-1px);
+}
+
+.auth-wrapper .ajax-messages {
+    min-height: 28px;
+}
+
+.auth-wrapper .btn-accent {
+    font-size: 0.95rem;
+    padding: 10px 12px;
+}
+
+
+/* Minimal responsiveness polish */
+
+@media (max-width: 767px) {
+    .col-md-2 {
+        display: none;
+    }
+    body {
+        padding-top: 56px;
+    }
+}
+
+
+/* Reduced motion respect */
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-background,
+    [data-animate] {
+        animation: none;
+        transition: none;
+        transform: none;
+        opacity: 1;
+    }
+}
+
+
+/* Utility */
+
+.small-muted {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+
+/* Make main content sit above background */
+
+.container-fluid,
+.navbar {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Toasts */
+
+.toast-wrap {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+    color: #e6eef8;
+    padding: 10px 14px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.6);
+    transform-origin: 100% 100%;
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+    transition: opacity 260ms ease, transform 260ms cubic-bezier(.2, .9, .2, 1);
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.toast.success {
+    border-left: 4px solid var(--accent);
+}
+
+.toast.error {
+    border-left: 4px solid #ff6b6b;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toast .icon {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toast .text {
+    flex: 1
+}
+
+.toast .close {
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 14px;
+    padding: 4px;
+    opacity: 0.8
+}
+
+.toast .close:hover {
+    opacity: 1
+}
+
+
+/* small ripple */
+
+.toast.ripple::after {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: -6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    transform: scale(0);
+    animation: ripple 520ms ease-out;
+}
+
+@keyframes ripple {
+    from {
+        transform: scale(0);
+        opacity: 0.6
+    }
+    to {
+        transform: scale(6);
+        opacity: 0
+    }
+}

@@ -1,0 +1,140 @@
+<h1>Student Details: {{ student.user.get_full_name|default:student.user.username }}</h1>
+
+<div style="margin-bottom: 20px;">
+    <h2>Basic Information</h2>
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <td style="padding: 8px; font-weight: bold;">Student ID:</td>
+            <td style="padding: 8px;">{{ student.id }}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; font-weight: bold;">Username:</td>
+            <td style="padding: 8px;">{{ student.user.username }}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; font-weight: bold;">Full Name:</td>
+            <td style="padding: 8px;">{{ student.user.get_full_name|default:"N/A" }}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; font-weight: bold;">Email:</td>
+            <td style="padding: 8px;">{{ student.user.email }}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; font-weight: bold;">Enrollment Date:</td>
+            <td style="padding: 8px;">{{ student.user.date_joined|date:"d M Y" }}</td>
+        </tr>
+    </table>
+</div>
+
+<hr>
+
+{% if fee %}
+<div style="margin-bottom: 20px;">
+    <h2>Fee Information</h2>
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <td style="padding: 8px; font-weight: bold;">Total Fee:</td>
+            <td style="padding: 8px;">₹{{ fee.total_fee }}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; font-weight: bold;">Paid Amount:</td>
+            <td style="padding: 8px;">₹{{ fee.paid_amount }}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; font-weight: bold;">Pending Amount:</td>
+            <td style="padding: 8px;">
+                <strong style="color: {% if fee.pending_amount > 0 %}red{% else %}green{% endif %};">
+                    ₹{{ fee.pending_amount }}
+                </strong>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<hr>
+{% endif %}
+
+{% if payments %}
+<div style="margin-bottom: 20px;">
+    <h2>Payment History</h2>
+    <table border="1" style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th style="padding: 10px; text-align: left;">Date</th>
+                <th style="padding: 10px; text-align: left;">Amount</th>
+                <th style="padding: 10px; text-align: left;">Method</th>
+                <th style="padding: 10px; text-align: left;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for payment in payments %}
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">{{ payment.created_at|date:"d M Y H:i" }}</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">₹{{ payment.amount }}</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">{{ payment.get_method_display }}</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+                    <strong style="
+                        {% if payment.status == 'success' %}
+                            color: green;
+                        {% elif payment.status == 'pending' %}
+                            color: orange;
+                        {% else %}
+                            color: red;
+                        {% endif %}
+                    ">{{ payment.status|upper }}</strong>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<hr>
+{% endif %}
+
+{% if scholarships %}
+<div style="margin-bottom: 20px;">
+    <h2>Scholarship Applications</h2>
+    <table border="1" style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th style="padding: 10px; text-align: left;">Applied Date</th>
+                <th style="padding: 10px; text-align: left;">Discount %</th>
+                <th style="padding: 10px; text-align: left;">Reason</th>
+                <th style="padding: 10px; text-align: left;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for scholarship in scholarships %}
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">{{ scholarship.applied_at|date:"d M Y" }}</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">{{ scholarship.discount_percentage }}%</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">{{ scholarship.reason|truncatewords:20 }}</td>
+                <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+                    <strong style="
+                        {% if scholarship.status == 'pending' %}
+                            color: orange;
+                        {% elif scholarship.status == 'approved' %}
+                            color: green;
+                        {% else %}
+                            color: red;
+                        {% endif %}
+                    ">{{ scholarship.status|upper }}</strong>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<hr>
+{% endif %}
+
+<p style="margin-top: 20px;">
+    <a href="{% url 'admin_students' %}" style="padding: 8px 15px; background-color: #6c757d; color: white; text-decoration: none; border-radius: 4px;">
+        Back to Students List
+    </a>
+    <a href="{% url 'admin_dashboard' %}" style="margin-left: 10px; padding: 8px 15px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px;">
+        Admin Dashboard
+    </a>
+</p>

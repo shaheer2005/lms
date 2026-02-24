@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LMS</title>
+
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    {% block extra_css %}{% endblock %}
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js" defer></script>
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <span class="brand-text">LMS</span>
+      <lottie-player src="{% static 'lottie/ai_badge.json' %}" background="transparent" speed="0.8" style="width:36px; height:36px; margin-left:8px;" loop autoplay></lottie-player>
+    </a>
+    {% if user.is_authenticated %}
+      <div class="d-flex align-items-center">
+        <span class="text-white me-3 small">{{ user.username }}</span>
+        <a class="btn btn-outline-light btn-sm ms-1" href="{% url 'logout' %}">Logout</a>
+      </div>
+    {% else %}
+      <div class="dropdown">
+        <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" id="loginMenu" data-bs-toggle="dropdown" aria-expanded="false">Login</button>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="loginMenu">
+          <li><a class="dropdown-item" href="{% url 'student_login' %}">Student Sign In</a></li>
+          <li><a class="dropdown-item" href="{% url 'teacher_login' %}">Teacher Sign In</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="{% url 'admin_login' %}">Admin Sign In</a></li>
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+</nav>
+
+<div class="ai-background" aria-hidden="true"></div>
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- SIDEBAR -->
+    <div class="col-md-2 bg-dark text-white min-vh-100 p-3">
+
+      {% if user.is_superuser %}
+        <h6>Admin</h6>
+        <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link text-white" href="/dashboard/admin/">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="/admin/">Admin Panel</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="{% url 'attendance_report' %}">Attendance</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="{% url 'marks_report' %}">Marks</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="{% url 'scholarship_report' %}">Scholarships</a></li>
+        </ul>
+
+      {% elif user.teacherprofile %}
+        <h6>Teacher</h6>
+        <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link text-white" href="/dashboard/teacher/">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="{% url 'attendance:mark_attendance' %}">Attendance</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="{% url 'enter_marks' %}">Marks</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="/quizzes/">Quizzes</a></li>
+        </ul>
+
+      {% elif user.studentprofile or user.student_profile %}
+        <h6>Student</h6>
+        <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link text-white" href="/dashboard/student/">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="{% url 'attendance:student_attendance' %}">My Attendance</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="{% url 'student_marks' %}">My Marks</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="/quizzes/student/">Quizzes</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="{% url 'apply_scholarship' %}">Scholarship</a></li>
+        </ul>
+      {% endif %}
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="col-md-10 p-4">
+      {% block content %}{% endblock %}
+    </div>
+
+  </div>
+</div>
+
+<script src="{% static 'js/theme.js' %}"></script>
+</body>

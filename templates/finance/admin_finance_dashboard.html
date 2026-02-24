@@ -1,0 +1,56 @@
+<h1>Admin Finance Dashboard</h1>
+
+<h2>Student Fees</h2>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr style="background-color: #f2f2f2;">
+            <th style="padding: 10px; text-align: left;">Student</th>
+            <th style="padding: 10px; text-align: left;">Total Fee</th>
+            <th style="padding: 10px; text-align: left;">Paid</th>
+            <th style="padding: 10px; text-align: left;">Pending</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fee in fees %}
+        <tr>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">{{ fee.student.user.username }}</td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">₹{{ fee.total_fee }}</td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">₹{{ fee.paid_amount }}</td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">₹{{ fee.pending_amount }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" style="padding: 10px; text-align: center;">No fee records</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<hr>
+
+<h2>Pending Scholarship Applications</h2>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr style="background-color: #f2f2f2;">
+            <th style="padding: 10px; text-align: left;">Student</th>
+            <th style="padding: 10px; text-align: left;">Applied Date</th>
+            <th style="padding: 10px; text-align: left;">Discount %</th>
+            <th style="padding: 10px; text-align: left;">Reason</th>
+            <th style="padding: 10px; text-align: left;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in scholarships %}
+        <tr>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">{{ s.student.user.username }}</td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">{{ s.applied_at|date:"d M Y H:i" }}</td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">{{ s.discount_percentage }}%</td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">{{ s.reason|truncatewords:20 }}</td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+                <a href="{% url 'approve_scholarship' s.id %}" style="color: green; text-decoration: none; margin-right: 10px;">✓ Approve</a>
+                <a href="{% url 'reject_scholarship' s.id %}" style="color: red; text-decoration: none;">✗ Reject</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" style="padding: 10px; text-align: center;">No pending applications</td></tr>
+        {% endfor %}
+    </tbody>
+</table>

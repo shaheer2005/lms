@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Available Courses</h2>
+<table>
+  <tr><th>Name</th><th>Shift</th><th>Instructor</th><th>Seats left</th><th>Action</th></tr>
+  {% for item in courses %}
+  <tr data-course-row="{{ item.course.id }}">
+    <td>{{ item.course.name }}</td>
+    <td>{{ item.course.shift }}</td>
+    {% if item.course.instructor %}
+      <td>{{ item.course.instructor.username }}</td>
+    {% else %}
+      <td>TBA</td>
+    {% endif %}
+    <td class="seats-left">{{ item.seats_left }}</td>
+    <td>
+      {% if item.is_enrolled %}
+        <span class="small-muted">Enrolled</span>
+      {% elif item.seats_left <= 0 %}
+        <span class="text-danger">Full</span>
+      {% else %}
+        <button class="btn btn-accent btn-sm" data-action="ajax-enroll" data-course-id="{{ item.course.id }}" data-url="{% url 'enroll_course' item.course.id %}">Enroll</button>
+        <div class="ajax-messages mt-2"></div>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %} 
+</table>
+{% endblock %}

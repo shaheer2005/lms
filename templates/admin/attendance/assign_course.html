@@ -1,0 +1,66 @@
+{% extends 'admin/base_site.html' %}
+{% load static %}
+
+{% block content %}
+<h1>Assign Course to {{ request_obj.teacher.user.username }}</h1>
+<form method="post">
+  {% csrf_token %}
+  <div>
+    <label for="course_search">Search course (type to filter):</label>
+    <input type="search" id="course_search" class="form-control" list="course_datalist" placeholder="Start typing course name..." autocomplete="off" />
+    <datalist id="course_datalist"></datalist>
+    <input type="hidden" name="course" id="course_input">
+  </div>
+  <br>
+  <div class="d-flex gap-2">
+    <button type="submit" class="default">Assign</button>
+    <a href="{% url 'admin:apps_attendance_courseassignmentrequest_changelist' %}">Back</a>
+  </div>
+</form>
+
+<script>
+(function(){
+  const searchEl = document.getElementById('course_search');
+  const datalist = document.getElementById('course_datalist');
+  const hidden = document.getElementById('course_input');
+  const searchUrl = '{% url "admin:attendance_course_search" %}';
+
+  let timer = null;
+  function setOptions(results){
+    datalist.innerHTML = '';
+    results.forEach(r => {
+      const opt = document.createElement('option');
+      opt.value = r.name + ' (' + r.shift + ')';
+      opt.setAttribute('data-id', r.id);
+      datalist.appendChild(opt);
+    });
+  }
+
+  // When user selects from datalist, set hidden input id
+  searchEl.addEventListener('input', (e) => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const q = searchEl.value.trim();
+      if (!q) { datalist.innerHTML = ''; hidden.value=''; return; }
+      try {
+        const res = await fetch(searchUrl + '?q=' + encodeURIComponent(q), { credentials: 'same-origin' });
+        const data = await res.json();
+        setOptions(data.results);
+        // If exact match by name exists, set hidden input to first matched id
+        const exact = data.results.find(r => (r.name + ' (' + r.shift + ')') === q);
+        hidden.value = exact ? exact.id : '';
+      } catch (err) {
+        console.warn('Course search failed', err);
+      }
+    }, 250);
+  });
+
+  // Also map selection when user clicks an option (supports some browsers)
+  searchEl.addEventListener('change', (e) => {
+    const val = searchEl.value;
+    const opt = Array.from(datalist.options || []).find(o => o.value === val);
+    if (opt) hidden.value = opt.getAttribute('data-id');
+  });
+})();
+</script>
+{% endblock %}

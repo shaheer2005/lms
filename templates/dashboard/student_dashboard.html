@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Student Dashboard</h2>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Attendance</h5>
+        <p>{{ attendance_percent }}%</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Scholarship Status</h5>
+        <p>{{ scholarship.status|default:"Not Applied" }}</p>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Fee Summary</h5>
+        {% if fee_summary %}
+          <p>Total: {{ fee_summary.total_fee }}</p>
+          <p>Paid: {{ fee_summary.paid_amount }}</p>
+          <p>Pending: {{ fee_summary.pending_amount }}</p>
+          <p><a href="{% url 'make_payment' %}">Pay Now</a></p>
+        {% else %}
+          <p>No fee record found.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Your Marks</h5>
+        {% if marks.count > 0 %}
+          <table>
+            <tr><th>Subject</th><th>Exam</th><th>Marks</th></tr>
+            {% for m in marks %}
+              <tr>
+                <td>{{ m.exam.subject.name }}</td>
+                <td>{{ m.exam.get_exam_type_display }}</td>
+                <td>{{ m.obtained_marks }} / {{ m.exam.total_marks }}</td>
+              </tr>
+            {% endfor %}
+          </table>
+        {% else %}
+          <p>No marks yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

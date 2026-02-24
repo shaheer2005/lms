@@ -1,0 +1,56 @@
+/* Marks report styles - table and simple highlights */
+
+.reports-marks {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.reports-marks h2 {
+    margin-bottom: 16px;
+    font-size: 1.5rem;
+}
+
+.reports-marks .table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.reports-marks .table th,
+.reports-marks .table td {
+    padding: 10px 12px;
+    border: 1px solid #e6e9ef;
+}
+
+.reports-marks .table thead th {
+    background: #f8fafc;
+    font-weight: 600;
+}
+
+.reports-marks .grade-good {
+    color: #0b8a4d;
+    font-weight: 700;
+}
+
+.reports-marks .grade-warning {
+    color: #b45309;
+    font-weight: 700;
+}
+
+.reports-marks .grade-fail {
+    color: #b91c1c;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .reports-marks {
+        padding: 12px;
+    }
+    .reports-marks .table th,
+    .reports-marks .table td {
+        padding: 8px;
+    }
+}

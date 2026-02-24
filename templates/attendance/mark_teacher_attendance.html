@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Mark Teacher Attendance – {{ date }}</h2>
+<form method="post">{% csrf_token %}
+  <table>
+    <tr><th>Teacher</th><th>Present</th></tr>
+    {% for t in teachers %}
+    <tr>
+      <td>{{ t.user.username }}</td>
+      <td><input type="checkbox" name="{{ t.id }}" {% if t.id in present_ids %}checked{% endif %}></td>
+    </tr>
+    {% endfor %}
+  </table>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

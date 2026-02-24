@@ -1,0 +1,30 @@
+/* Polished scholarship form styles */
+
+.scholarship-form {
+    max-width: 600px;
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 1px 6px rgba(15, 23, 42, 0.04);
+}
+
+.scholarship-form .form-label {
+    font-weight: 700;
+}
+
+.scholarship-form .btn-success {
+    display: inline-flex;
+    align-items: center;
+}
+
+.scholarship-form .btn-success::before {
+    content: "💡";
+    margin-right: .5rem;
+}
+
+@media (max-width: 576px) {
+    .scholarship-form {
+        max-width: 100%;
+        padding: 12px;
+    }
+}

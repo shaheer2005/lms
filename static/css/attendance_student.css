@@ -1,0 +1,130 @@
+/* Refined styles for student attendance page */
+
+:root {
+    --accent: #0d6efd;
+    /* bootstrap primary */
+    --danger: #dc3545;
+    --success: #198754;
+    --muted-bg: #f8f9fa;
+}
+
+.card {
+    border-radius: 10px;
+    box-shadow: 0 1px 6px rgba(15, 23, 42, 0.04);
+}
+
+.table thead th {
+    letter-spacing: 0.2px;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+
+/* Progress bar tweaks */
+
+.progress {
+    height: 26px;
+    background-color: #e9ecef;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+
+/* Badges */
+
+.badge {
+    font-weight: 600;
+    padding: .45em .6em;
+}
+
+.badge.bg-warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.badge.bg-success {
+    background-color: #198754;
+}
+
+
+/* Shortage row highlight */
+
+.table-danger {
+    background-color: #fff4f4;
+}
+
+
+/* Attendance history tweaks */
+
+.attendance-history th {
+    background: var(--muted-bg);
+}
+
+.attendance-history td {
+    font-size: .95rem;
+}
+
+
+/* Badges in history */
+
+.attendance-history .badge {
+    font-size: .85rem;
+    padding: .3rem .45rem;
+}
+
+.attendance-history .badge-present {
+    background-color: var(--success);
+    color: #fff;
+}
+
+.attendance-history .badge-absent {
+    background-color: var(--danger);
+    color: #fff;
+}
+
+
+/* Compact layout */
+
+.attendance-history td.small,
+.attendance-history td.text-muted {
+    white-space: nowrap;
+}
+
+
+/* Responsive tweaks */
+
+@media (max-width: 768px) {
+    .progress {
+        height: 20px;
+    }
+    .table-responsive {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .table-responsive {
+        font-size: 0.9rem;
+    }
+    .table td,
+    .table th {
+        padding: .45rem;
+    }
+    .progress {
+        height: 18px;
+    }
+    .progress-bar {
+        font-size: .85rem;
+    }
+}

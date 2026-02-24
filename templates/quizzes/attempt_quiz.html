@@ -1,0 +1,32 @@
+<h2>{{ quiz.title }}</h2>
+
+<p>Time Limit: {{ quiz.time_limit }} minutes</p>
+
+<form method="post" id="quizForm">
+    {% csrf_token %}
+
+    {% for q in questions %}
+        <p><b>{{ forloop.counter }}. {{ q.text }}</b></p>
+
+        <input type="radio" name="question_{{ q.id }}" value="A"> {{ q.option_a }}<br>
+        <input type="radio" name="question_{{ q.id }}" value="B"> {{ q.option_b }}<br>
+        <input type="radio" name="question_{{ q.id }}" value="C"> {{ q.option_c }}<br>
+        <input type="radio" name="question_{{ q.id }}" value="D"> {{ q.option_d }}<br>
+        <hr>
+    {% endfor %}
+
+    <button type="submit">Submit Quiz</button>
+</form>
+
+<script>
+let timeLeft = {{ quiz.time_limit }} * 60;
+
+const timer = setInterval(() => {
+    timeLeft--;
+
+    if (timeLeft <= 0) {
+        clearInterval(timer);
+        document.getElementById("quizForm").submit();
+    }
+}, 1000);
+</script>

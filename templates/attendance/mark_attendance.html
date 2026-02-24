@@ -1,0 +1,36 @@
+<h2>Mark Attendance</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Subject:</label>
+    <select name="subject" required>
+        {% for subject in subjects %}
+            <option value="{{ subject.id }}">{{ subject.name }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Date:</label>
+    <input type="date" name="date" value="{{ today }}" required>
+
+    <br><br>
+
+    <button type="submit">Load Students</button>
+
+    <hr>
+
+    {% for subject in subjects %}
+        {% for student in subject.course.students.all %}
+            <div>
+                {{ student.user.username }}:
+                <input type="radio" name="status_{{ student.id }}" value="present" required> Present
+                <input type="radio" name="status_{{ student.id }}" value="absent"> Absent
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <br>
+    <button type="submit">Save Attendance</button>
+</form>

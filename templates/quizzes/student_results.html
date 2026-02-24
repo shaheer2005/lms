@@ -1,0 +1,23 @@
+<h2>My Quiz Results</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Quiz</th>
+        <th>Subject</th>
+        <th>Score</th>
+        <th>Date</th>
+    </tr>
+
+    {% for a in attempts %}
+    <tr>
+        <td>{{ a.quiz.title }}</td>
+        <td>{{ a.quiz.subject.name }}</td>
+        <td>{{ a.score }}</td>
+        <td>{{ a.submitted_at }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No quiz attempts</td>
+    </tr>
+    {% endfor %}
+</table>

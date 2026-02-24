@@ -1,0 +1,53 @@
+/* Per-page styles for quizzes add-question */
+
+.card-neo {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+}
+
+.quiz-add-form .form-control,
+.quiz-add-form .form-select {
+    background: rgba(255, 255, 255, 0.02);
+    color: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+.quiz-add-form .form-control:focus,
+.quiz-add-form .form-select:focus {
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.06);
+    border-color: var(--accent);
+    outline: none;
+    transform: translateY(-1px);
+}
+
+.btn-accent {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #071020;
+    font-weight: 700;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+}
+
+.list-questions {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 8px;
+}
+
+.q-item {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+    .q-item {
+        font-size: 0.95rem;
+    }
+}

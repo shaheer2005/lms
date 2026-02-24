@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/scholarship.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h1 class="mb-3">Apply for Scholarship</h1>
+
+    {% if error %}
+    <div class="alert alert-danger"><strong>Error:</strong> {{ error }}</div>
+    {% endif %}
+
+    {% if success %}
+    <div class="alert alert-success">
+      <strong>Success!</strong> {{ success }}
+      <p><a href="{% url 'student_finance' %}">Back to Finance Dashboard</a></p>
+    </div>
+    {% else %}
+
+    {% if pending_scholarship %}
+    <div class="alert alert-warning">
+      <strong>Note:</strong> You already have a pending scholarship application. Admin is reviewing it.
+      <p><a href="{% url 'student_finance' %}">View your application</a></p>
+    </div>
+    {% endif %}
+
+    <form method="post" class="scholarship-form" id="scholarshipForm">
+        {% csrf_token %}
+
+        <div id="scholarshipAlert"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Reason for Scholarship:</label>
+            <textarea name="reason" required class="form-control" rows="5" placeholder="Explain why you need this scholarship...">{{ reason }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Requested Discount (%):</label>
+            <input type="number" name="discount_percentage" min="1" max="100" required value="{{ discount_percentage }}" class="form-control" placeholder="Enter a percentage between 1 and 100">
+            <small class="form-text text-muted">Request a realistic discount percentage based on your need.</small>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success me-2" id="scholarshipSubmit">Submit Application</button>
+            <a href="{% url 'student_finance' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+
+{% endif %}
+  </div>
+</div>
+
+<script src="{% static 'js/scholarship.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+venv/
+
+# SQLite database
+db.sqlite3
+
+# Seed output (credentials) - CRITICAL: Never commit credentials files
+seeded_users.csv
+admin_credentials.csv
+credientials.csv
+generated_student_credentials.csv
+student_credentials.csv
+student_credentials_reset.csv
+teacher_credentials_reset.csv
+student_credentials_*.csv
+teacher_credentials_*.csv
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store

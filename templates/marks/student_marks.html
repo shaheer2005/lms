@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/marks_student.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h2 class="mb-3">My Marks</h2>
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr>
+            <th>Subject</th>
+            <th>Exam</th>
+            <th>Total Marks</th>
+            <th>Obtained Marks</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for m in marks %}
+          <tr>
+            <td>{{ m.exam.subject.name }}</td>
+            <td>{{ m.exam.get_exam_type_display }}</td>
+            <td>{{ m.exam.total_marks }}</td>
+            <td>
+              {{ m.obtained_marks }}
+              {% comment %} add badge color based on score relative to total {% endcomment %}
+              {% if m.percentage is not None %}
+                {% if m.percentage >= 85 %}
+                  <span class="marks-badge good ms-2">Great</span>
+                {% elif m.percentage >= 60 %}
+                  <span class="marks-badge warn ms-2">Fair</span>
+                {% else %}
+                  <span class="marks-badge poor ms-2">Needs Work</span>
+                {% endif %}
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-primary mark-details-btn" data-id="{{ m.id }}">Details</button>
+            </td>
+          </tr>
+          <tr class="mark-details-row d-none" id="mark-details-{{ m.id }}">
+            <td colspan="5">
+              <div class="mark-details-container">Loading...</div>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5">No marks available</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% block extra_js %}
+<script src="{% static 'js/marks_ajax.js' %}"></script>
+{% endblock %}
+
+{% endblock %}

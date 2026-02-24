@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/reports_marks.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="reports-marks">
+  <h2>Marks Report</h2>
+  {% if user.is_superuser %}
+    <a class="btn btn-sm btn-outline-primary" href="{% url 'marks_export' %}">Export CSV</a>
+  {% endif %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Course</th>
+        <th>Subject</th>
+        <th>Marks</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for m in marks %}
+      <tr>
+        <td>{{ m.student.user.username }}</td>
+        <td>{{ m.exam.subject.course.name }}</td>
+        <td>{{ m.exam.subject.name }}</td>
+        <td class="{% if m.obtained_marks >= 75 %}grade-good{% elif m.obtained_marks >= 50 %}grade-warning{% else %}grade-fail{% endif %}">{{ m.obtained_marks }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4">No marks available.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

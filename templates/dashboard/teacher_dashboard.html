@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Teacher Dashboard</h2>
+
+{% if assigned_course %}
+<div class="card mb-3">
+  <div class="card-body d-flex align-items-center">
+    <div>
+      <h5>{{ assigned_course.name }} <small class="small-muted">({{ assigned_course.shift }})</small></h5>
+      <div class="small-muted">Students: {{ students|length }}</div>
+    </div>
+    <div class="ms-auto">
+      <a class="btn btn-outline-primary me-2" href="{% url 'attendance:mark_attendance' %}">Mark Attendance</a>
+      <a class="btn btn-outline-success me-2" href="{% url 'enter_marks' %}">Upload Marks</a>
+      <a class="btn btn-outline-info" href="{% url 'create_quiz' %}">Create Quizzes</a>
+    </div>
+  </div>
+</div>
+
+<!-- Subjects Dropdown -->
+<div class="card mb-3">
+  <div class="card-header">
+    <h5>Select Subject</h5>
+  </div>
+  <div class="card-body">
+    {% if all_subjects %}
+      <div class="mb-3">
+        <label for="subjectDropdown" class="form-label">Subject</label>
+        <select class="form-select" id="subjectDropdown">
+          <option value="">--Select a Subject--</option>
+          {% for subject in all_subjects %}
+            <option value="{{ subject.id }}">{{ subject.name }} ({{ subject.course.name }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <small class="text-muted">Select a subject to manage it</small>
+    {% else %}
+      <p class="text-muted">No subjects available for your courses.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Students Dropdown -->
+<div class="card mb-3">
+  <div class="card-header">
+    <h5>Select Student</h5>
+  </div>
+  <div class="card-body">
+    {% if students %}
+      <div class="mb-3">
+        <label for="studentDropdown" class="form-label">Student</label>
+        <select class="form-select" id="studentDropdown">
+          <option value="">--Select a Student--</option>
+          {% for s in students %}
+            <option value="{{ s.id }}">{{ s.user.username }} ({{ s.student_id }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <small class="text-muted">Select a student to view or manage their details</small>
+    {% else %}
+      <p class="text-muted">No students in your assigned course.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Create Quiz Section -->
+<div class="card mb-3">
+  <div class="card-header">
+    <h5>Quiz Management</h5>
+  </div>
+  <div class="card-body">
+    <div class="d-flex gap-2">
+      <a href="{% url 'create_quiz' %}" class="btn btn-primary">+ Create New Quiz</a>
+      <a href="{% url 'admin_results' %}" class="btn btn-info">View Quiz Attempts</a>
+    </div>
+    <small class="text-muted d-block mt-2">Click "Create New Quiz" to create a new quiz or "View Quiz Attempts" to see student results.</small>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h5>Students Overview</h5>
+    {% if students %}
+      <table class="table table-striped">
+        <thead>
+          <tr><th>Student</th><th>ID</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for s in students %}
+            <tr>
+              <td>{{ s.user.username }}</td>
+              <td>{{ s.student_id }}</td>
+              <td>
+                <small>
+                  {% if s.attendance_str %}
+                    Attendance: {{ s.attendance_str }}
+                  {% else %}
+                    No attendance data
+                  {% endif %}
+                </small>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="text-muted">No students in this course yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% else %}
+  <div class="alert alert-info">You currently have no assigned course.</div>
+{% endif %}
+
+{% endblock %}

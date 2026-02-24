@@ -1,0 +1,79 @@
+/* Small UI polish for quiz creation form and list */
+
+
+/* Constrain the form column for better readability */
+
+.col-md-6>h2,
+.col-md-6>form {
+    max-width: 720px;
+}
+
+
+/* Form control spacing */
+
+.form-label {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.form-control,
+.form-select {
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+.form-text {
+    color: #475569;
+}
+
+
+/* Buttons */
+
+.btn-primary {
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+.btn-outline-secondary {
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+
+/* My Quizzes list styling */
+
+.list-group-item {
+    border: 1px solid rgba(2, 6, 23, 0.04);
+}
+
+.list-group-item strong {
+    display: block;
+    font-size: 1rem;
+}
+
+.list-group-item small {
+    display: block;
+    margin-top: 4px;
+}
+
+
+/* Subtle hover effect */
+
+.list-group-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(2, 6, 23, 0.04);
+}
+
+
+/* Inline success animation tweak used by JS (if present) */
+
+.alert-success {
+    border-left: 4px solid var(--accent);
+}
+
+@media (max-width: 768px) {
+    .col-md-6>h2,
+    .col-md-6>form {
+        max-width: 100%;
+    }
+}

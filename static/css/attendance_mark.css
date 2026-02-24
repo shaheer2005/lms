@@ -1,0 +1,109 @@
+/* Attendance mark page styles */
+
+.attendance-card {
+    max-width: 900px;
+    margin: 12px auto;
+    padding: 20px;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+.attendance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.attendance-students {
+    max-height: 520px;
+    overflow: auto;
+}
+
+.attendance-students .list-group-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 180ms ease, transform 120ms ease;
+}
+
+.attendance-students .list-group-item:hover {
+    background: #f8fafc;
+    transform: translateY(-1px);
+}
+
+.attendance-students .student-name {
+    font-weight: 600;
+}
+
+.attendance-students .form-check-input {
+    width: 20px;
+    height: 20px;
+}
+
+.attendance-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-cancel-lecture {
+    background: #e11d48;
+    /* rose-600 */
+    color: #fff;
+    border: none;
+}
+
+
+/* Inline transient banner shown above the form */
+
+.ajax-messages .inline-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #05264b;
+    background: linear-gradient(90deg, rgba(110, 231, 183, 0.12), rgba(124, 58, 237, 0.08));
+    border: 1px solid rgba(124, 58, 237, 0.08);
+    box-shadow: 0 6px 18px rgba(2, 6, 23, 0.04);
+    animation: banner-in 220ms ease;
+}
+
+.ajax-messages .inline-banner.success {
+    color: #064e3b;
+}
+
+.ajax-messages .inline-banner.error {
+    color: #7f1d1d;
+    background: rgba(255, 99, 99, 0.06);
+    border-color: rgba(255, 99, 99, 0.08);
+}
+
+@keyframes banner-in {
+    from {
+        transform: translateY(-6px);
+        opacity: 0
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1
+    }
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border: none;
+}
+
+@media (max-width: 576px) {
+    .attendance-card {
+        padding: 12px;
+    }
+    .attendance-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

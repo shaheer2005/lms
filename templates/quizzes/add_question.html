@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/quizzes_add.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-7">
+        <div class="card card-neo p-3">
+            <h2 class="mb-3">Add Questions — {{ quiz.title }}</h2>
+            <form method="post" class="quiz-add-form">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <textarea name="text" class="form-control" rows="3" placeholder="Question text" required></textarea>
+                </div>
+
+                <div class="mb-2">
+                    <input name="option_a" class="form-control mb-2" placeholder="Option A" required>
+                    <input name="option_b" class="form-control mb-2" placeholder="Option B" required>
+                    <input name="option_c" class="form-control mb-2" placeholder="Option C" required>
+                    <input name="option_d" class="form-control mb-2" placeholder="Option D" required>
+                </div>
+
+                <div class="row align-items-center">
+                    <div class="col-auto">
+                        <label class="form-label">Correct</label>
+                        <select name="correct_option" class="form-select">
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                        </select>
+                    </div>
+                    <div class="col text-end">
+                        <button type="submit" class="btn btn-accent">Add Question</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card card-neo p-3">
+            <h3>Questions</h3>
+            <ul class="list-questions">
+                {% for q in questions %}
+                    <li class="q-item">{{ q.text }}</li>
+                {% empty %}
+                    <li class="text-muted">No questions added</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

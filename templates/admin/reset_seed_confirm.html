@@ -1,0 +1,12 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+  <h1>{% trans "Confirm reset & seed" %}</h1>
+  <p>This will DELETE existing STUDENT / TEACHER / ADMIN users and Courses and re-create demo data (admin, teachers, courses, students). This action is destructive. Continue?</p>
+  <form method="post">{% csrf_token %}
+    <input type="hidden" name="confirm" value="1">
+    <button type="submit" class="default">Confirm and run</button>
+    <a href="../">Cancel</a>
+  </form>
+{% endblock %}

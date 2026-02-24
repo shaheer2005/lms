@@ -1,0 +1,63 @@
+/* Attendance report styles - minimal, responsive, accessible */
+
+.reports-attendance {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.reports-attendance h2 {
+    margin-bottom: 16px;
+    font-size: 1.5rem;
+    color: #0f172a;
+}
+
+.reports-attendance .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.reports-attendance .table th,
+.reports-attendance .table td {
+    padding: 10px 12px;
+    border: 1px solid #e6e9ef;
+    text-align: left;
+}
+
+.reports-attendance .table thead th {
+    background: #f8fafc;
+    color: #0b2545;
+    font-weight: 600;
+}
+
+.reports-attendance .table tbody tr:nth-child(even) {
+    background: #fbfdff;
+}
+
+.reports-attendance .status-present {
+    color: #0b8a4d;
+    font-weight: 600;
+}
+
+.reports-attendance .status-absent {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .reports-attendance {
+        padding: 12px;
+    }
+    .reports-attendance .table th,
+    .reports-attendance .table td {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+}

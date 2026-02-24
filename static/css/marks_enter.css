@@ -1,0 +1,98 @@
+/* Per-page styles for marks entry */
+
+.marks-enter {
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.marks-enter .card-body {
+    padding: 22px;
+}
+
+.marks-enter .form-label {
+    font-weight: 600;
+    color: rgba(230, 238, 248, 0.95);
+    margin-bottom: 6px;
+}
+
+.marks-enter .form-control,
+.marks-enter .form-select,
+.marks-enter .form-control-file {
+    background: rgba(255, 255, 255, 0.02);
+    color: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.marks-enter .form-control:focus,
+.marks-enter .form-select:focus {
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.08);
+    border-color: var(--accent);
+    outline: none;
+    transform: translateY(-1px);
+}
+
+.marks-enter .form-control-file {
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+
+.marks-enter .small-muted {
+    color: var(--muted);
+}
+
+.marks-enter .ajax-messages {
+    min-height: 36px;
+}
+
+.marks-enter .ajax-messages .success {
+    color: var(--accent);
+}
+
+.marks-enter .ajax-messages .error {
+    color: #ff6b6b;
+}
+
+
+/* Make buttons visually consistent */
+
+.marks-enter .btn-outline-secondary {
+    border-color: rgba(255, 255, 255, 0.06);
+    color: rgba(230, 238, 248, 0.9);
+}
+
+.marks-enter .btn-outline-secondary:hover {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: var(--accent);
+    color: var(--accent-2);
+}
+
+@media (max-width: 576px) {
+    .marks-enter {
+        padding: 0 12px;
+    }
+}
+
+
+/* Upload progress */
+
+.marks-enter .upload-progress .progress {
+    height: 14px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.marks-enter .upload-progress .progress-bar {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: rgba(7, 16, 32, 0.9);
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.marks-enter .upload-progress[aria-hidden="false"] {
+    display: block;
+}

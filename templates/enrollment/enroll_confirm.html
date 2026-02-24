@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Enrollment</h2>
+{% if error %}
+  <p style="color: red;">{{ error }}</p>
+{% endif %}
+{% if success %}
+  <p style="color: green;">{{ success }}</p>
+{% endif %}
+<p><a href="{% url 'course_list' %}">Back to courses</a></p>
+{% endblock %}

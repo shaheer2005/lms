@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/marks_enter.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="marks-enter" data-animate>
+  <h2>Enter Student Marks</h2>
+  
+  {% if assigned_course %}
+    <div class="alert alert-info mb-3">
+      <strong>Course:</strong> {{ assigned_course.name }} ({{ assigned_course.shift }})
+    </div>
+  {% else %}
+    <div class="alert alert-warning mb-3">
+      <strong>Warning:</strong> You don't have an assigned course. Please contact admin.
+    </div>
+  {% endif %}
+
+  <div class="card card-neo mt-3">
+    <div class="card-body">
+      <form method="post" enctype="multipart/form-data" data-ajax="true" class="ajax-form marks-enter-form" data-animate>
+        {% csrf_token %}
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Exam (select existing or leave blank to create):</label>
+            <select name="exam" class="form-select">
+              <option value="">-- Create New Exam --</option>
+              {% for exam in exams %}
+                <option value="{{ exam.id }}">{{ exam.subject.name }} - {{ exam.get_exam_type_display }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Subject (when creating new exam):</label>
+            <select name="subject" class="form-select">
+              <option value="">-- select --</option>
+              {% for subject in subjects %}
+                <option value="{{ subject.id }}">{{ subject.name }}</option>
+              {% empty %}
+                <option value="" disabled>No subjects available for this course</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Exam Type:</label>
+            <select name="exam_type" class="form-select">
+              <option value="quiz">Quiz</option>
+              <option value="mid">Mid Term</option>
+              <option value="final">Final</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Total Marks:</label>
+            <input type="number" name="total_marks" class="form-control">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Student:</label>
+            <select name="student" class="form-select">
+              <option value="">-- select student --</option>
+              {% for student in students %}
+                <option value="{{ student.id }}">{{ student.user.username }} ({{ student.student_id }})</option>
+              {% empty %}
+                <option value="" disabled>No students in this course</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Marks:</label>
+            <input type="number" name="marks" class="form-control">
+          </div>
+
+          <div class="col-md-6 d-flex align-items-end justify-content-end gap-2">
+            <button type="submit" class="btn btn-accent">Save Marks</button>
+            <button type="button" class="btn btn-outline-secondary" id="clear-form">Clear</button>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <h5>Or upload a CSV</h5>
+        <p class="small-muted">CSV columns: username,marks (header row required). You must select or create an exam.</p>
+        <div class="d-flex gap-2 align-items-center flex-column flex-sm-row">
+          <div class="flex-fill w-100">
+            <input type="file" name="csv_file" accept="text/csv" class="form-control-file">
+          </div>
+          <div class="d-flex gap-2 align-items-center">
+            <button type="submit" class="btn btn-outline-secondary">Upload CSV</button>
+          </div>
+        </div>
+
+        <div class="upload-progress mt-3" style="display:none;" aria-hidden="true">
+          <div class="progress">
+            <div class="progress-bar" role="progressbar" style="width:0%">0%</div>
+          </div>
+        </div>
+
+        <div class="ajax-messages mt-3" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Simple clear button
+  const clearBtn = document.getElementById('clear-form');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      const form = clearBtn.closest('form');
+      form.querySelectorAll('input[type="number"], input[type="file"]').forEach(i => i.value = '');
+      form.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+    });
+  }
+});
+</script>
+{% endblock %}

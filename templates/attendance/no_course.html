@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card card-neo p-4">
+  <h3>No Course Assigned</h3>
+  <p class="small-muted">{{ message }}</p>
+
+  <form method="post" action="{% url 'request_course_assignment' %}" data-ajax="true" class="ajax-form">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="note" class="form-label small-muted">Optional note to admins</label>
+      <textarea name="note" id="note" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-accent">Request Course Assignment</button>
+      <a class="btn btn-outline-primary" href="{% url 'teacher_dashboard' %}">Return to Dashboard</a>
+    </div>
+    <div class="ajax-messages mt-3" aria-live="polite"></div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+<h1>My Finance</h1>
+
+{% if fee %}
+<p><strong>Total Fee:</strong> ₹{{ fee.total_fee }}</p>
+<p><strong>Paid:</strong> ₹{{ fee.paid_amount }}</p>
+<p><strong>Pending:</strong> ₹{{ fee.pending_amount }}</p>
+{% else %}
+<p>No fee record found.</p>
+{% endif %}
+
+<hr>
+
+<h2>Scholarships</h2>
+
+{% if scholarships %}
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr style="background-color: #f2f2f2;">
+            <th style="padding: 10px; text-align: left;">Applied Date</th>
+            <th style="padding: 10px; text-align: left;">Requested Discount %</th>
+            <th style="padding: 10px; text-align: left;">Reason</th>
+            <th style="padding: 10px; text-align: left;">Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for scholarship in scholarships %}
+        <tr>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">{{ scholarship.applied_at|date:"d M Y" }}</td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">{{ scholarship.discount_percentage }}%</td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">{{ scholarship.reason|truncatewords:15 }}</td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+                <strong style="
+                    {% if scholarship.status == 'pending' %}
+                        color: orange;
+                    {% elif scholarship.status == 'approved' %}
+                        color: green;
+                    {% elif scholarship.status == 'rejected' %}
+                        color: red;
+                    {% endif %}
+                ">{{ scholarship.status|upper }}</strong>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p style="margin-top: 15px;">
+    <a href="{% url 'apply_scholarship' %}" style="padding: 8px 15px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px;">
+        Apply for New Scholarship
+    </a>
+</p>
+{% else %}
+<p>No scholarship applications yet.</p>
+<p>
+    <a href="{% url 'apply_scholarship' %}" style="padding: 8px 15px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px;">
+        Apply for Scholarship
+    </a>
+</p>
+{% endif %}
+
+{% if fee and fee.pending_amount > 0 %}
+<br>
+<a href="{% url 'make_payment' %}">Pay Now</a>
+{% endif %}

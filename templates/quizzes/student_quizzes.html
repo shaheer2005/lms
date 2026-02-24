@@ -1,0 +1,16 @@
+<h2>Available Quizzes</h2>
+
+<ul>
+    {% for quiz in quizzes %}
+        <li>
+            {{ quiz.title }} ({{ quiz.subject.name }})
+            {% if quiz.id in attempted %}
+                ✅ Attempted
+            {% else %}
+                <a href="{% url 'attempt_quiz' quiz.id %}">Attempt</a>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No quizzes available</li>
+    {% endfor %}
+</ul>

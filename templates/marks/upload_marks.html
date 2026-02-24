@@ -1,0 +1,22 @@
+<h2>Upload Marks – {{ course.name }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Title:</label>
+    <input type="text" name="title" required>
+
+    <label>Total Marks:</label>
+    <input type="number" name="total_marks" required>
+
+    <hr>
+
+    {% for student in students %}
+        <p>
+            {{ student.user.username }}:
+            <input type="number" name="{{ student.id }}">
+        </p>
+    {% endfor %}
+
+    <button type="submit">Save Marks</button>
+</form>

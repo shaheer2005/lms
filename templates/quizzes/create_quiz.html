@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/attendance_mark.css' %}">
+<link rel="stylesheet" href="{% static 'css/quizzes.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    <h2>Create Quiz</h2>
+
+    <form method="post" class="mb-3" id="create-quiz-form">
+        {% csrf_token %}
+        <div id="form-messages">
+          {% if messages %}
+            {% for msg in messages %}
+              <div class="alert alert-{{ msg.tags }}" role="alert">{{ msg }}</div>
+            {% endfor %}
+          {% endif %}
+
+          {% if form and form.errors %}
+            <div class="alert alert-danger" role="alert">
+              <ul class="mb-0">
+                {% for field, errors in form.errors.items %}
+                  {% for e in errors %}
+                    <li>{{ field }}: {{ e }}</li>
+                  {% endfor %}
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Course</label>
+          {{ form.course }}
+          {% if form.course.errors %}
+            <div class="text-danger small">{{ form.course.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Subject</label>
+          {{ form.subject }}
+          {% if form.subject.errors %}
+            <div class="text-danger small">{{ form.subject.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Title</label>
+          {{ form.title }}
+          {% if form.title.errors %}
+            <div class="text-danger small">{{ form.title.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Total Marks</label>
+            {{ form.total_marks }}
+            {% if form.total_marks.errors %}
+              <div class="text-danger small">{{ form.total_marks.errors }}</div>
+            {% endif %}
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Time Limit (minutes)</label>
+            {{ form.time_limit }}
+            {% if form.time_limit.errors %}
+              <div class="text-danger small">{{ form.time_limit.errors }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Create Quiz</button>
+    </form>
+  </div>
+
+  <div class="col-md-6">
+    <h3>My Quizzes</h3>
+    <ul class="list-group">
+        {% for quiz in quizzes %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                  <strong>{{ quiz.title }}</strong><br>
+                  <small class="text-muted">{{ quiz.subject.name }} • {{ quiz.total_marks }} marks</small>
+                </div>
+                <a class="btn btn-outline-secondary btn-sm" href="{% url 'add_question' quiz.id %}">Add Questions</a>
+            </li>
+        {% empty %}
+            <li class="list-group-item text-muted">No quizzes created yet</li>
+        {% endfor %}
+    </ul>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+    const form = document.getElementById('create-quiz-form');
+    const messages = document.getElementById('form-messages');
+    
+    form.addEventListener('submit', function(ev){
+        // Basic client-side validation: ensure numeric fields are positive
+        const total = parseInt(form.querySelector('[name="total_marks"]').value, 10);
+        const time = parseInt(form.querySelector('[name="time_limit"]').value, 10);
+        const errors = [];
+        if (!Number.isFinite(total) || total <= 0) errors.push('Total marks must be a positive number.');
+        if (!Number.isFinite(time) || time <= 0) errors.push('Time limit must be a positive number of minutes.');
+        if (errors.length) {
+            ev.preventDefault();
+            messages.innerHTML = `<div class="alert alert-danger" role="alert"><ul class="mb-0">${errors.map(e => `<li>${e}</li>`).join('')}</ul></div>`;
+            const firstInvalid = form.querySelector('[name="total_marks"]');
+            if (firstInvalid) firstInvalid.focus();
+            return false;
+        }
+        // small inline animation: show a transient success banner then allow normal submit to proceed
+        const banner = document.createElement('div');
+        banner.className = 'alert alert-success';
+        banner.textContent = 'Saving...';
+        messages.innerHTML = '';
+        messages.appendChild(banner);
+        banner.animate([{opacity: 0}, {opacity: 1}], {duration: 220});
+        return true;
+    });
+});
+</script>
+{% endblock %}
