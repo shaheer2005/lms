@@ -17,7 +17,7 @@
 
 .quiz-add-form .form-control:focus,
 .quiz-add-form .form-select:focus {
-    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.06);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.06);
     border-color: var(--accent);
     outline: none;
     transform: translateY(-1px);
@@ -25,7 +25,7 @@
 
 .btn-accent {
     background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    color: #071020;
+    color: var(--btn-text);
     font-weight: 700;
     border: none;
     padding: 8px 16px;

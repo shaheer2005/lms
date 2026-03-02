@@ -5,8 +5,8 @@
     margin: 12px auto;
     padding: 20px;
     border-radius: 10px;
-    background: #ffffff;
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    background: var(--panel);
+    box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6);
 }
 
 .attendance-header {
@@ -30,7 +30,7 @@
 }
 
 .attendance-students .list-group-item:hover {
-    background: #f8fafc;
+    background: rgba(226, 232, 240, 0.02);
     transform: translateY(-1px);
 }
 
@@ -65,9 +65,9 @@
     gap: 10px;
     padding: 8px 12px;
     border-radius: 8px;
-    color: #05264b;
-    background: linear-gradient(90deg, rgba(110, 231, 183, 0.12), rgba(124, 58, 237, 0.08));
-    border: 1px solid rgba(124, 58, 237, 0.08);
+    color: var(--text);
+    background: linear-gradient(90deg, rgba(34, 211, 238, 0.12), rgba(59, 130, 246, 0.08));
+    border: 1px solid rgba(59, 130, 246, 0.08);
     box-shadow: 0 6px 18px rgba(2, 6, 23, 0.04);
     animation: banner-in 220ms ease;
 }

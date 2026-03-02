@@ -26,7 +26,7 @@
 
 .marks-enter .form-control:focus,
 .marks-enter .form-select:focus {
-    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.08);
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.08);
     border-color: var(--accent);
     outline: none;
     transform: translateY(-1px);
